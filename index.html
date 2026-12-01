@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>JARVIS AI Assistant</title>
+
+  <meta name="theme-color" content="#050b18">
+  <meta name="description" content="Your personal AI voice assistant">
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./style.css">
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #050b18;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: auto;
+      padding: 25px 18px;
+    }
+
+    h1 {
+      color: #00bfff;
+      font-size: 38px;
+      letter-spacing: 5px;
+      margin-bottom: 5px;
+    }
+
+    .subtitle {
+      color: #8caac5;
+      margin-bottom: 25px;
+    }
+
+    .circle {
+      width: 180px;
+      height: 180px;
+      border: 4px solid #00bfff;
+      border-radius: 50%;
+      margin: 30px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 25px #0077ff;
+      font-size: 55px;
+      color: #00bfff;
+    }
+
+    #status {
+      color: #00e5ff;
+      margin: 15px;
+      font-size: 16px;
+    }
+
+    button {
+      background: #0077ff;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 13px 20px;
+      margin: 7px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:active {
+      background: #0055bb;
+    }
+
+    input {
+      width: 90%;
+      padding: 14px;
+      margin-top: 20px;
+      border-radius: 10px;
+      border: 1px solid #00bfff;
+      background: #101d30;
+      color: white;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+
+    #chatBox {
+      background: #101d30;
+      border: 1px solid #164b75;
+      border-radius: 12px;
+      padding: 15px;
+      margin-top: 25px;
+      min-height: 100px;
+      max-height: 300px;
+      overflow-y: auto;
+      text-align: left;
+      overflow-wrap: anywhere;
+    }
+
+    #chatBox p {
+      padding: 8px;
+      border-bottom: 1px solid #263e58;
+    }
+
+    #chatBox a {
+      color: #00e5ff;
+    }
+
+    .footer {
+      margin-top: 30px;
+      color: #607b99;
+      font-size: 12px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>JARVIS</h1>
+
+    <p class="subtitle">
+      YOUR PERSONAL AI ASSISTANT
+    </p>
+
+    <div class="circle">
+      J
+    </div>
+
+    <h3>Welcome Back!</h3>
+
+    <p id="status">JARVIS ready</p>
+
+    <button onclick="startJarvis()">
+      🎤 START JARVIS
+    </button>
+
+    <button onclick="speak('Hello! I am JARVIS. How can I help you?')">
+      🔊 TEST VOICE
+    </button>
+
+    <div>
+      <input
+        type="text"
+        id="message"
+        placeholder="Type your command here..."
+        autocomplete="off"
+      >
+
+      <button onclick="sendMessage()">
+        SEND
+      </button>
+    </div>
+
+    <h3>Conversation</h3>
+
+    <div id="chatBox">
+      <p>JARVIS: System online. Ready for commands.</p>
+    </div>
+
+    <div class="footer">
+      JARVIS AI ASSISTANT | PHASE 5
+    </div>
+
+  </div>
+
+  <script src="./script.js"></script>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function() {
+        navigator.serviceWorker.register("./sw.js")
+          .catch(function(error) {
+            console.log("Service Worker Error:", error);
+          });
+      });
+    }
+  </script>
+
+</body>
+</html>
+
